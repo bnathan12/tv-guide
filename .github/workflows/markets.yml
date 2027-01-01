@@ -14,10 +14,13 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: Get the listings published last time
+        run: git clone -q --depth 1 -b markets "https://github.com/${{ github.repository }}.git" prev || echo "none yet"
       - name: Fetch listings
-        shell: pwsh
-        run: ./markets.ps1
+        run: python3 markets.py
+      # A run started on another branch is only a test: nothing is published.
       - name: Publish to the "markets" branch (replaced each day, no history)
+        if: github.ref == 'refs/heads/main'
         run: |
           cd out
           git init -q -b markets
