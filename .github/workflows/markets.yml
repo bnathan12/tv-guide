@@ -17,7 +17,8 @@ jobs:
       - name: Get the listings published last time
         run: git clone -q --depth 1 -b markets "https://github.com/${{ github.repository }}.git" prev || echo "none yet"
       - name: Fetch listings
-        run: python3 markets.py
+        shell: pwsh
+        run: ./markets.ps1
       # A run started on another branch is only a test: nothing is published.
       - name: Publish to the "markets" branch (replaced each day, no history)
         if: github.ref == 'refs/heads/main'
